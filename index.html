@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delicias del Parque | Supermercado, Librería & Sublimación B2B en Puerto Montt</title>
+  <meta name="description" content="Todo lo que necesitas en un solo lugar: Supermercado & Frescos, Librería & Bazar, y Personalización B2B en Avenida Los Fundadores 1058, Puerto Montt.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="public/logo-delicias-sticker.png">
+
+  <!-- Google Fonts Preconnect & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#1B3B2B',
+              'green-dark': '#132B1F',
+              'green-light': '#2D5E45',
+              orange: '#D85829',
+              'orange-hover': '#C14B1F',
+              sand: '#F9F8F6',
+              sand2: '#F3EFEA',
+              border: '#E8E5DF',
+              muted: '#6B7280',
+              charcoal: '#22252A'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"DM Serif Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom fine typography & selection */
+    ::selection {
+      background-color: #D85829;
+      color: #ffffff;
+    }
+    
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: -0.02em;
+    }
+
+    .font-subheading {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.04em;
+    }
+
+    /* Subtle hover card animation */
+    .feature-card:hover img {
+      transform: scale(1.02);
+    }
+
+    /* Pulse dot for open status */
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+    .status-pulse {
+      animation: pulse-dot 2s infinite ease-in-out;
+    }
+
+    /* Dynamic rotating text animation */
+    .text-slide-out {
+      opacity: 0;
+      transform: translateY(-16px);
+      filter: blur(4px);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .text-slide-in-prep {
+      opacity: 0;
+      transform: translateY(16px);
+      filter: blur(4px);
+      transition: none !important;
+    }
+    .text-slide-in {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800 font-sans antialiased overflow-x-hidden selection:bg-brand-orange selection:text-white">
+
+  <!-- SLIDER MINIMALISTA SUPERIOR (Horario según hora local, Dirección, Teléfono, WhatsApp) -->
+  <div id="top-announcement-slider" class="relative z-50 bg-[#071810]/95 backdrop-blur-md border-b border-white/10 text-white select-none">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-9 sm:h-10 text-xs sm:text-[13px]">
+        
+        <!-- Flecha Anterior -->
+        <button id="slider-prev-btn" type="button" aria-label="Información anterior" class="p-1 text-white/50 hover:text-white transition-colors focus:outline-none">
+          <svg class="w-3.5 h-3.5 stroke-current" fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+
+        <!-- Contenedor del Slider (Minimalista con transición suave) -->
+        <div class="relative flex-1 overflow-hidden h-6 mx-2 flex items-center justify-center text-center">
+          
+          <!-- Slide 0: Horario / Estado Abierto Dinámico -->
+          <div class="top-slide absolute inset-0 flex items-center justify-center transition-all duration-500 opacity-100 translate-y-0" data-slide="0">
+            <span class="inline-flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 status-pulse" id="slider-status-dot"></span>
+              <span id="slider-status-text" class="font-semibold text-emerald-300">Abierto Ahora • Cierra a las 22:30</span>
+            </span>
+          </div>
+
+          <!-- Slide 1: Dirección -->
+          <div class="top-slide absolute inset-0 flex items-center justify-center transition-all duration-500 opacity-0 translate-y-3 pointer-events-none" data-slide="1">
+            <a href="#mapa-ubicacion" class="inline-flex items-center gap-1.5 text-white/90 hover:text-amber-300 transition-colors">
+              <span class="text-amber-400">📍</span>
+              <span class="truncate">Av. Los Fundadores 1058, Parque Residencial Fundadores, Puerto Montt</span>
+            </a>
+          </div>
+
+          <!-- Slide 2: Número de Teléfono -->
+          <div class="top-slide absolute inset-0 flex items-center justify-center transition-all duration-500 opacity-0 translate-y-3 pointer-events-none" data-slide="2">
+            <a href="tel:+56982733225" class="inline-flex items-center gap-1.5 text-white/90 hover:text-amber-300 transition-colors">
+              <span class="text-emerald-400">📞</span>
+              <span class="font-medium tracking-wide">+56 9 8273 3225</span>
+            </a>
+          </div>
+
+          <!-- Slide 3: WhatsApp Directo -->
+          <div class="top-slide absolute inset-0 flex items-center justify-center transition-all duration-500 opacity-0 translate-y-3 pointer-events-none" data-slide="3">
+            <a href="https://wa.me/56982733225?text=Hola%20Delicias%20del%20Parque,%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-white/95 hover:text-amber-300 transition-colors">
+              <span>💬</span>
+              <span class="font-semibold text-emerald-400">WhatsApp: +56 9 8273 3225</span>
+            </a>
+          </div>
+
+          <!-- Slide 4: Instagram -->
+          <div class="top-slide absolute inset-0 flex items-center justify-center transition-all duration-500 opacity-0 translate-y-3 pointer-events-none" data-slide="4">
+            <a href="https://www.instagram.com/delicias_del_parque_puertmontt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-white/95 hover:text-amber-300 transition-colors">
+              <svg class="w-3.5 h-3.5 fill-current text-pink-400" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+              <span class="font-semibold text-pink-300">Instagram: @delicias_del_parque_puertmontt</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Flecha Siguiente -->
+        <button id="slider-next-btn" type="button" aria-label="Siguiente información" class="p-1 text-white/50 hover:text-white transition-colors focus:outline-none">
+          <svg class="w-3.5 h-3.5 stroke-current" fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION CON HEADER TOTALMENTE TRANSPARENTE E IMAGEN DE FACHADA REAL -->
+  <div class="relative overflow-hidden min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex flex-col justify-between">
+    <!-- Imagen de Fondo: Fachada Real con Scrim de Profundidad Verde Bosque -->
+    <div class="absolute inset-0 z-0 select-none pointer-events-none">
+      <img 
+        src="public/fachada-delicias.jpg" 
+        alt="Fachada Supermercado Delicias del Parque - Avenida Los Fundadores 1058, Puerto Montt" 
+        class="w-full h-full object-cover object-[70%_center] md:object-[65%_center] scale-100"
+        loading="eager"
+      >
+      <!-- Gradientes que permiten legibilidad perfecta del header y hero -->
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0a1c13] via-[#0d2418]/92 to-[#0a1c13]/85 md:bg-gradient-to-r md:from-[#0a1c13] md:from-25% md:via-[#0a1c13]/92 md:via-48% md:to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0a1c13]/80 to-transparent pointer-events-none"></div>
+    </div>
+
+    <!-- HEADER TOTALMENTE TRANSPARENTE -->
+    <header class="relative z-30 w-full bg-transparent">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20 sm:h-24 md:h-28">
+          
+          <!-- Costado Izquierdo: Logo -->
+          <div class="flex-shrink-0">
+            <a href="#" class="inline-block group transform hover:scale-105 transition-transform duration-300">
+              <img 
+                src="public/logo-delicias-sticker.png" 
+                alt="Delicias del Parque Logo" 
+                class="h-16 sm:h-20 md:h-24 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]"
+                loading="eager"
+              >
+            </a>
+          </div>
+
+          <!-- Costado Derecho: Enlaces Rápidos (Desktop) y Menú Hamburguesa -->
+          <div class="flex items-center">
+            <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 mr-6">
+              <a href="#tienda" class="text-xs uppercase tracking-[0.18em] font-semibold text-white/80 hover:text-amber-300 transition-colors">Espacios</a>
+              <a href="#galeria" class="text-xs uppercase tracking-[0.18em] font-semibold text-white/80 hover:text-amber-300 transition-colors">Galería Real</a>
+              <a href="#servicios-detalle" class="text-xs uppercase tracking-[0.18em] font-semibold text-white/80 hover:text-amber-300 transition-colors">Servicios</a>
+              <a href="#cotizador" class="text-xs uppercase tracking-[0.18em] font-semibold text-white/80 hover:text-amber-300 transition-colors">Cotizar</a>
+              <a href="#mapa-ubicacion" class="text-xs uppercase tracking-[0.18em] font-semibold text-white/80 hover:text-amber-300 transition-colors">Ubicación</a>
+            </nav>
+
+            <button id="menu-toggle-btn" 
+                    type="button"
+                    aria-label="Abrir menú" 
+                    class="group relative flex items-center gap-2.5 sm:gap-3 py-2 px-3 sm:px-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md transition-all duration-300 focus:outline-none">
+              <span class="text-xs uppercase tracking-[0.2em] font-semibold text-white/90 group-hover:text-white transition-colors">
+                Menú
+              </span>
+              <!-- 3 Líneas sutiles no iguales -->
+              <div class="flex flex-col items-end justify-center gap-[5px] w-6 h-5">
+                <span class="h-[2px] w-6 bg-white rounded-full transition-all duration-300 group-hover:bg-amber-400"></span>
+                <span class="h-[2px] w-3.5 bg-amber-400 rounded-full transition-all duration-300 group-hover:w-5 group-hover:bg-amber-300"></span>
+                <span class="h-[2px] w-5 bg-white/90 rounded-full transition-all duration-300 group-hover:bg-amber-400"></span>
+              </div>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO CONTENT -->
+    <section class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 sm:py-14 lg:py-18 my-auto">
+      <div class="max-w-xl text-left space-y-4 sm:space-y-6">
+        
+        <!-- Live Status / Location Pill (Actualizado: Minimarket Parque Fundadores) -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-white shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-amber-400 status-pulse"></span>
+          <span class="text-white/95 font-medium tracking-wide">Minimarket Parque Fundadores</span>
+        </div>
+
+        <!-- Main Headline con Rotación -->
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] text-white font-normal leading-[1.12] tracking-tight min-h-[76px] sm:min-h-[115px] lg:min-h-[125px]">
+          Todo lo que necesitas<br>
+          en <span class="text-amber-400 font-serif italic font-medium inline-block"><span id="rotating-text" class="inline-block text-slide-in">un solo lugar</span></span>
+        </h1>
+
+        <!-- Subtítulo limpio y cálido -->
+        <p class="text-gray-200 text-sm sm:text-base lg:text-lg font-normal leading-relaxed max-w-lg">
+          Tu punto de encuentro en Parque Residencial Fundadores. Desde frutas y abarrotes del día a día, hasta librería escolar y soluciones corporativas para empresas.
+        </p>
+
+        <!-- CTA Action Button Único: Cómo llegar -->
+        <div class="pt-2 sm:pt-4">
+          <a href="#mapa-ubicacion" 
+             class="inline-flex items-center justify-center px-7 py-3.5 sm:py-4 rounded-xl bg-brand-orange text-white text-sm sm:text-base font-semibold hover:bg-brand-orange-hover transition-all duration-200 shadow-lg shadow-brand-orange/30 group">
+            <svg class="w-5 h-5 mr-2 text-white group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Cómo llegar</span>
+            <svg class="w-4 h-4 ml-2.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Espaciado inferior sutil -->
+    <div class="h-4 sm:h-8"></div>
+  </div>
+
+  <!-- SLIDE-OVER NAVIGATION DRAWER (Menú Hamburguesa) -->
+  <div id="nav-drawer" class="fixed inset-0 z-50 pointer-events-none transition-opacity duration-300 opacity-0 overflow-hidden invisible" aria-hidden="true">
+    <!-- Backdrop oscuro con blur -->
+    <div id="drawer-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300"></div>
+
+    <!-- Panel Lateral Deslizante -->
+    <div id="drawer-panel" class="absolute top-0 right-0 h-full w-full max-w-sm sm:max-w-md bg-[#0b1f15] text-white shadow-2xl border-l border-white/10 flex flex-col justify-between p-6 sm:p-8 transform translate-x-full transition-transform duration-300 ease-out overflow-y-auto">
+      
+      <!-- Cabecera del Drawer -->
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-white/10">
+          <div class="flex items-center gap-3">
+            <img src="public/logo-delicias-sticker.png" alt="Delicias del Parque" class="h-12 w-auto object-contain">
+            <div>
+              <h3 class="font-serif text-lg text-white font-medium">Delicias del Parque</h3>
+              <p class="text-[11px] text-amber-300 font-medium">Minimarket Parque Fundadores</p>
+            </div>
+          </div>
+          <button id="drawer-close-btn" type="button" aria-label="Cerrar menú" class="p-2 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-all focus:outline-none">
+            <svg class="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Enlaces de Navegación -->
+        <nav class="py-6 flex flex-col space-y-4">
+          <a href="#tienda" class="drawer-link group flex items-center justify-between text-base sm:text-lg font-medium text-gray-200 hover:text-amber-300 py-1 transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+              <span>Nuestros Espacios</span>
+            </span>
+            <span class="text-xs text-white/40 group-hover:text-amber-300 transition-colors">01</span>
+          </a>
+
+          <a href="#galeria" class="drawer-link group flex items-center justify-between text-base sm:text-lg font-medium text-gray-200 hover:text-amber-300 py-1 transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+              <span>Galería Real del Local</span>
+            </span>
+            <span class="text-xs text-white/40 group-hover:text-amber-300 transition-colors">02</span>
+          </a>
+
+          <a href="#servicios-detalle" class="drawer-link group flex items-center justify-between text-base sm:text-lg font-medium text-gray-200 hover:text-amber-300 py-1 transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+              <span>Detalle de Servicios</span>
+            </span>
+            <span class="text-xs text-white/40 group-hover:text-amber-300 transition-colors">03</span>
+          </a>
+
+          <a href="#cotizador" class="drawer-link group flex items-center justify-between text-base sm:text-lg font-medium text-gray-200 hover:text-amber-300 py-1 transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+              <span>Cotizador en Línea</span>
+            </span>
+            <span class="text-xs text-white/40 group-hover:text-amber-300 transition-colors">04</span>
+          </a>
+
+          <a href="#mapa-ubicacion" class="drawer-link group flex items-center justify-between text-base sm:text-lg font-medium text-gray-200 hover:text-amber-300 py-1 transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+              <span>Cómo Llegar & Mapa</span>
+            </span>
+            <span class="text-xs text-white/40 group-hover:text-amber-300 transition-colors">05</span>
+          </a>
+
+          <a href="#horario" class="drawer-link group flex items-center justify-between text-base sm:text-lg font-medium text-gray-200 hover:text-amber-300 py-1 transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+              <span>Horario de Atención</span>
+            </span>
+            <span class="text-xs text-white/40 group-hover:text-amber-300 transition-colors">06</span>
+          </a>
+
+          <a href="#contacto" class="drawer-link group flex items-center justify-between text-base sm:text-lg font-medium text-gray-200 hover:text-amber-300 py-1 transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+              <span>Contacto</span>
+            </span>
+            <span class="text-xs text-white/40 group-hover:text-amber-300 transition-colors">07</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Pie del Drawer: Información & Contacto Rápido -->
+      <div class="pt-6 border-t border-white/10 space-y-4">
+        <div class="space-y-2 text-xs text-gray-300">
+          <p class="flex items-center gap-2">
+            <span>📍</span>
+            <span>Av. Los Fundadores 1058, Puerto Montt</span>
+          </p>
+          <p class="flex items-center gap-2">
+            <span>📞</span>
+            <a href="tel:+56982733225" class="hover:text-amber-300 transition-colors font-medium">+56 9 8273 3225</a>
+          </p>
+          <p class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 status-pulse"></span>
+            <span id="drawer-status-text" class="text-emerald-300 font-medium">Abierto Hoy hasta 22:30</span>
+          </p>
+        </div>
+
+        <a href="https://wa.me/56982733225?text=Hola%20Delicias%20del%20Parque,%20quiero%20hacer%20una%20consulta" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors shadow-lg shadow-emerald-900/30">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.299.144.35.49 1.196.533 1.284.043.088.072.19.014.305-.058.115-.087.187-.173.289l-.26.309c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.174.086.275.072.376-.044.102-.115.434-.506.549-.68.116-.173.232-.144.39-.086.159.058 1.008.475 1.181.562.173.086.289.13.332.202.043.073.043.418-.101.823z"/>
+          </svg>
+          <span>Escribir por WhatsApp</span>
+        </a>
+
+        <a href="https://www.instagram.com/delicias_del_parque_puertmontt/" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium text-xs transition-colors">
+          <svg class="w-4 h-4 fill-current text-pink-400" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>@delicias_del_parque_puertmontt</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION DIVIDER "NUESTROS ESPACIOS" -->
+  <div id="tienda" class="pt-8 pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-center">
+        <div class="flex-grow max-w-xs h-px bg-gray-300"></div>
+        <h2 class="px-6 text-[13px] tracking-[0.25em] uppercase font-bold text-gray-800 text-center">
+          NUESTROS ESPACIOS
+        </h2>
+        <div class="flex-grow max-w-xs h-px bg-gray-300"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURE 1: SUPERMERCADO & FRESCOS -->
+  <section class="py-10 md:py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 items-center">
+        
+        <!-- Left Image -->
+        <div class="md:col-span-7 feature-card group">
+          <a href="#detalle-supermercado" class="block overflow-hidden rounded-xl bg-white shadow-sm hover:shadow-md transition-shadow">
+            <img 
+              src="public/supermercado_pasillo.jpg" 
+              alt="Pasillo y góndolas reales con abarrotes, cereales y despensa en Supermercado Delicias del Parque" 
+              class="w-full h-auto object-cover rounded-xl transition-transform duration-500 ease-out"
+              loading="lazy"
+            >
+          </a>
+        </div>
+
+        <!-- Right Content -->
+        <div class="md:col-span-5 space-y-4 text-left">
+          <!-- Icon -->
+          <div class="text-brand-green">
+            <svg class="w-8 h-8 stroke-current fill-none stroke-[1.75]" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 11h18M3 16h18M8 11v10M16 11v10"/>
+            </svg>
+          </div>
+
+          <!-- Title -->
+          <h3 class="font-subheading text-2xl sm:text-3xl text-brand-green font-normal tracking-wide">
+            <a href="#detalle-supermercado" class="hover:text-brand-orange transition-colors">
+              SUPERMERCADO<br>& FRESCOS
+            </a>
+          </h3>
+
+          <!-- Description -->
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed font-normal">
+            Frutas y verduras frescas todos los días, abarrotes premium, panadería artesanal y productos seleccionados para ti y tu familia.
+          </p>
+
+          <!-- Arrow Action Link linking to detailed section -->
+          <div class="pt-2">
+            <a href="#detalle-supermercado" 
+               class="inline-flex items-center gap-2 text-brand-orange text-sm font-bold uppercase tracking-wider hover:translate-x-2 transition-transform duration-200 group" 
+               aria-label="Ver detalles de Supermercado & Frescos">
+              <span>Ver catálogo y detalles</span>
+              <span class="text-2xl font-light leading-none">→</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 2: LIBRERÍA & BAZAR -->
+  <section class="py-10 md:py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 items-center">
+        
+        <!-- Left Content -->
+        <div class="md:col-span-5 order-2 md:order-1 space-y-4 text-left">
+          <!-- Icon -->
+          <div class="text-brand-green">
+            <svg class="w-8 h-8 stroke-current fill-none stroke-[1.75]" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+
+          <!-- Title -->
+          <h3 class="font-subheading text-2xl sm:text-3xl text-brand-green font-normal tracking-wide">
+            <a href="#detalle-libreria" class="hover:text-brand-orange transition-colors">
+              LIBRERÍA &<br>BAZAR
+            </a>
+          </h3>
+
+          <!-- Description -->
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed font-normal">
+            Papelería, útiles escolares, impresiones, regalos, juguetes y todo lo que necesitas para estudiar, trabajar o sorprender.
+          </p>
+
+          <!-- Arrow Action Link linking to detailed section -->
+          <div class="pt-2">
+            <a href="#detalle-libreria" 
+               class="inline-flex items-center gap-2 text-brand-orange text-sm font-bold uppercase tracking-wider hover:translate-x-2 transition-transform duration-200 group" 
+               aria-label="Ver detalles de Librería & Bazar">
+              <span>Ver útiles y servicios</span>
+              <span class="text-2xl font-light leading-none">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Image -->
+        <div class="md:col-span-7 order-1 md:order-2 feature-card group">
+          <a href="#detalle-libreria" class="block overflow-hidden rounded-xl bg-white shadow-sm hover:shadow-md transition-shadow">
+            <img 
+              src="public/libreria_artes.jpg" 
+              alt="Módulo real de librería con materiales de arte, témperas Giotto y útiles escolares en Delicias del Parque" 
+              class="w-full h-auto object-cover rounded-xl transition-transform duration-500 ease-out"
+              loading="lazy"
+            >
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 3: PERSONALIZACIÓN & SUBLIMACIÓN B2B -->
+  <section class="py-10 md:py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 items-center">
+        
+        <!-- Left Image -->
+        <div class="md:col-span-7 feature-card group">
+          <a href="#detalle-personalizacion" class="block overflow-hidden rounded-xl bg-white shadow-sm hover:shadow-md transition-shadow">
+            <img 
+              src="public/sublimacion_tazones_card.jpg" 
+              alt="Tazones personalizados y trabajos de sublimación reales en Delicias del Parque" 
+              class="w-full h-auto object-cover rounded-xl transition-transform duration-500 ease-out"
+              loading="lazy"
+            >
+          </a>
+        </div>
+
+        <!-- Right Content -->
+        <div class="md:col-span-5 space-y-4 text-left">
+          <!-- Icon -->
+          <div class="text-brand-green">
+            <svg class="w-8 h-8 stroke-current fill-none stroke-[1.75]" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3.75l-4.5 4.5 3 3 1.5-1.5v10.5h10.5V9.75l1.5 1.5 3-3-4.5-4.5a3.75 3.75 0 00-7.5 0z"/>
+            </svg>
+          </div>
+
+          <!-- Title -->
+          <h3 class="font-subheading text-2xl sm:text-3xl text-brand-green font-normal tracking-wide">
+            <a href="#detalle-personalizacion" class="hover:text-brand-orange transition-colors">
+              PERSONALIZACIÓN &<br>SUBLIMACIÓN B2B
+            </a>
+          </h3>
+
+          <!-- Description -->
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed font-normal">
+            Servicios de sublimación y personalización para empresas, emprendedores, colegios e instituciones. Calidad, compromiso y atención personalizada.
+          </p>
+
+          <!-- Arrow Action Link linking to detailed section -->
+          <div class="pt-2">
+            <a href="#detalle-personalizacion" 
+               class="inline-flex items-center gap-2 text-brand-orange text-sm font-bold uppercase tracking-wider hover:translate-x-2 transition-transform duration-200 group" 
+               aria-label="Cotizar Personalización y Sublimación">
+              <span>Ver catálogo corporativo B2B</span>
+              <span class="text-2xl font-light leading-none">→</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- GALERÍA FOTOGRÁFICA REAL DE NUESTRA TIENDA (GOOGLE SITES) -->
+  <!-- ======================================================== -->
+  <section id="galeria" class="py-16 md:py-24 bg-brand-sand/40 border-t border-brand-border/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Encabezado de la Galería -->
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-widest">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          FOTOS REALES DE NUESTRO LOCAL
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-brand-green font-normal">
+          ¿Qué encontrarás en Delicias del Parque?
+        </h2>
+        <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+          Recorre nuestras instalaciones reales en <strong>Avenida Los Fundadores 1058, Parque Residencial Fundadores, Puerto Montt</strong>. Todo lo que tu hogar, estudio o empresa necesita en un solo lugar.
+        </p>
+
+        <!-- Filtros de Categorías de la Galería -->
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-4" id="gallery-filter-buttons">
+          <button type="button" data-filter="all" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-brand-green text-white shadow-sm">
+            Todas (14)
+          </button>
+          <button type="button" data-filter="super" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-white text-gray-700 hover:bg-gray-100 border border-gray-200">
+            🛒 Supermercado
+          </button>
+          <button type="button" data-filter="libreria" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-white text-gray-700 hover:bg-gray-100 border border-gray-200">
+            📚 Librería & Escolar
+          </button>
+          <button type="button" data-filter="bazar" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-white text-gray-700 hover:bg-gray-100 border border-gray-200">
+            🎨 Sublimación & Bazar
+          </button>
+          <button type="button" data-filter="fachada" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-white text-gray-700 hover:bg-gray-100 border border-gray-200">
+            📍 Fachada & Local
+          </button>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de Fotos Reales -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        
+        <!-- Foto 1: Fachada Principal -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="fachada" onclick="openLightbox('public/fachada_tienda.jpg', 'Fachada Principal - Av. Los Fundadores 1058')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/fachada_tienda.jpg" alt="Fachada exterior Delicias del Parque" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-brand-green/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Fachada
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Fachada Principal</h4>
+            <p class="text-[11px] text-gray-500 truncate">Av. Los Fundadores 1058, Puerto Montt</p>
+          </div>
+        </div>
+
+        <!-- Foto 2: Pasillo Central Supermercado -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="super" onclick="openLightbox('public/supermercado_pasillo.jpg', 'Pasillo Central de Supermercado & Abarrotes')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/supermercado_pasillo.jpg" alt="Pasillo central de supermercado con cereales y abarrotes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-emerald-700/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Supermercado
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Pasillo Central</h4>
+            <p class="text-[11px] text-gray-500 truncate">Cereales, leche, despensa y abarrotes</p>
+          </div>
+        </div>
+
+        <!-- Foto 3: Abarrotes y Despensa -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="super" onclick="openLightbox('public/supermercado_abarrotes.jpg', 'Góndolas de Abarrotes, Pastas, Harinas y Aceites')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/supermercado_abarrotes.jpg" alt="Abarrotes, pastas Carozzi, harinas y aceites" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-emerald-700/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Supermercado
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Abarrotes & Despensa</h4>
+            <p class="text-[11px] text-gray-500 truncate">Pastas, aceites Cristal, harinas y puré</p>
+          </div>
+        </div>
+
+        <!-- Foto 4: Bebidas Frías y Congelados -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="super" onclick="openLightbox('public/supermercado_bebidas.jpg', 'Vitrinas de Bebidas Heladas e Islas de Congelados')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/supermercado_bebidas.jpg" alt="Vitrinas de bebidas heladas Coca Cola y congelados" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-emerald-700/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Supermercado
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Bebidas & Fríos</h4>
+            <p class="text-[11px] text-gray-500 truncate">Vitrinas Coca-Cola, jugos y congelados</p>
+          </div>
+        </div>
+
+        <!-- Foto 5: Conservas y Salsas -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="super" onclick="openLightbox('public/supermercado_conservas.jpg', 'Conservas Wasil, Pescados, Salsas y Enlatados')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/supermercado_conservas.jpg" alt="Conservas Wasil duraznos, atún Antartic y salsas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-emerald-700/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Supermercado
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Conservas Wasil</h4>
+            <p class="text-[11px] text-gray-500 truncate">Frutas en conserva, mariscos y aderezos</p>
+          </div>
+        </div>
+
+        <!-- Foto 6: Librería & Artes -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="libreria" onclick="openLightbox('public/libreria_artes.jpg', 'Módulo de Arte, Pinturas y Témperas Giotto')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/libreria_artes.jpg" alt="Módulo de témperas Giotto, lápices de colores y pinturas de arte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-blue-700/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Librería
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Arte & Pinturas</h4>
+            <p class="text-[11px] text-gray-500 truncate">Témperas Giotto, acrílicos y pinceles</p>
+          </div>
+        </div>
+
+        <!-- Foto 7: Lápices y Útiles Escolares -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="libreria" onclick="openLightbox('public/libreria_utiles.jpg', 'Mostradores de Lápices, Portaminas, Gomas y Útiles')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/libreria_utiles.jpg" alt="Exhibidores de lápices, portaminas y gomas de borrar escolares" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-blue-700/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Librería
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Útiles Escolares</h4>
+            <p class="text-[11px] text-gray-500 truncate">Lápices grafito, gomas y sacapuntas</p>
+          </div>
+        </div>
+
+        <!-- Foto 8: Plumones y Destacadores -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="libreria" onclick="openLightbox('public/libreria_mostrador.jpg', 'Plumones Fultons, Destacadores y Material de Oficina')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/libreria_mostrador.jpg" alt="Plumones Fultons, lápices gel y destacadores de colores" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-blue-700/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Librería
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Plumones & Oficina</h4>
+            <p class="text-[11px] text-gray-500 truncate">Destacadores pastel, lápices gel y tintas</p>
+          </div>
+        </div>
+
+        <!-- Foto 9: Cuadernos de Colección -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="libreria" onclick="openLightbox('public/cuadernos_godofwar.jpg', 'Cuadernos Escolares Colón - God of War')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/cuadernos_godofwar.jpg" alt="Cuadernos escolares universitarios de colección Colón" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-blue-700/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Librería
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Cuadernos de Colección</h4>
+            <p class="text-[11px] text-gray-500 truncate">Colón universitarios y de materias</p>
+          </div>
+        </div>
+
+        <!-- Foto 10: Silabario y Textos -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="libreria" onclick="openLightbox('public/silabario_escolar.jpg', 'Silabario Hispano Americano y Lectura Infantil')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/silabario_escolar.jpg" alt="Silabario Hispano Americano editorial Zig-Zag" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-blue-700/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Librería
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Silabario & Lecturas</h4>
+            <p class="text-[11px] text-gray-500 truncate">Silabario Hispanoamericano y cuentos</p>
+          </div>
+        </div>
+
+        <!-- Foto 11: Sublimación & Regalos -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="bazar" onclick="openLightbox('public/sublimacion_regalos.jpg', 'Módulo de Tazones Sublimados, Regalos y Agendas')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/sublimacion_tazones_card.jpg" alt="Tazones personalizados y agendas en módulo de sublimación" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-amber-600/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Sublimación
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Tazones & Sublimación</h4>
+            <p class="text-[11px] text-gray-500 truncate">Tazones temáticos, frases y pedidos B2B</p>
+          </div>
+        </div>
+
+        <!-- Foto 12: Bazar & Cumpleaños -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="bazar" onclick="openLightbox('public/bazar_cumpleanos.jpg', 'Artículos para Cumpleaños, Vasos, Platos de Fiesta y Bazar')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/bazar_cumpleanos.jpg" alt="Vasos y platos de cumpleaños de colores, botellas infantiles" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-amber-600/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Bazar & Fiesta
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Bazar & Fiestas</h4>
+            <p class="text-[11px] text-gray-500 truncate">Platos de colores, vasos y cotillón</p>
+          </div>
+        </div>
+
+        <!-- Foto 13: Insumos de Empaque y Cartulinas -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="bazar" onclick="openLightbox('public/insumos_empaques.jpg', 'Insumos Descartables, Bandejas de Aluminio y Cartulinas')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/insumos_empaques.jpg" alt="Bandejas de aluminio, envases descartables y cartulinas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-amber-600/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Insumos & Bazar
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Envases & Insumos</h4>
+            <p class="text-[11px] text-gray-500 truncate">Bandejas de aluminio, descartables y papel</p>
+          </div>
+        </div>
+
+        <!-- Foto 14: Acceso y Calle Residencial -->
+        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 cursor-pointer" data-category="fachada" onclick="openLightbox('public/fachada_tienda_detalle.jpg', 'Acceso y Entorno Residencial - Delicias del Parque')">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="public/fachada_tienda_detalle.jpg" alt="Vista exterior cercana del local Delicias del Parque" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-brand-green/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+              Fachada
+            </span>
+          </div>
+          <div class="p-3.5 bg-white">
+            <h4 class="font-bold text-gray-900 text-xs sm:text-sm">Entorno Residencial</h4>
+            <p class="text-[11px] text-gray-500 truncate">Fácil acceso y estacionamiento en el barrio</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Barra de llamada a la acción en la galería -->
+      <div class="mt-12 text-center">
+        <a href="#mapa-ubicacion" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-green text-white text-xs font-bold uppercase tracking-widest hover:bg-brand-green-dark transition-all shadow-md hover:shadow-lg">
+          <span>📍 Cómo llegar a nuestra tienda</span>
+          <span class="text-base font-normal">→</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL PARA VISUALIZAR FOTOS EN ALTA RESOLUCIÓN -->
+  <div id="gallery-lightbox" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center" onclick="event.stopPropagation()">
+      <button type="button" aria-label="Cerrar foto" class="absolute -top-12 right-0 text-white/80 hover:text-white p-2 text-2xl focus:outline-none" onclick="closeLightbox()">
+        ✕
+      </button>
+      <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[75vh] object-contain rounded-xl shadow-2xl">
+      <p id="lightbox-caption" class="text-white text-sm sm:text-base font-medium mt-3 text-center"></p>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- SECCIONES DE INFORMACIÓN DETALLADA (SERVICES DETAIL HUB) -->
+  <!-- ======================================================== -->
+
+  <section id="servicios-detalle" class="py-16 bg-brand-sand/50 border-t border-b border-brand-border/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs uppercase tracking-[0.25em] font-bold text-brand-orange">
+          CONOCE NUESTROS SERVICIOS AL DETALLE
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-brand-green font-normal">
+          Soluciones integrales para tu hogar, estudio y empresa
+        </h2>
+        <p class="text-gray-600 text-sm sm:text-base">
+          Explora cada una de nuestras divisiones. Haz clic en cualquiera de los botones para cotizar directamente o solicitar pedidos a medida.
+        </p>
+      </div>
+
+      <!-- DETALLE 1: SUPERMERCADO & FRESCOS -->
+      <div id="detalle-supermercado" class="scroll-mt-32 mb-16 bg-white rounded-2xl p-6 sm:p-10 border border-gray-200 shadow-sm">
+        <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+          <div class="lg:w-1/3 space-y-4">
+            <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+              🛒 VENTA Y ABARROTES
+            </span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-brand-green font-normal">
+              Supermercado, Panadería & Despensa
+            </h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Abastecemos a tu familia con alimentos frescos de primera calidad, variedad de marcas y la calidez de un negocio cercano.
+            </p>
+            <div class="pt-2">
+              <a href="https://wa.me/56982733225?text=Hola,%20quisiera%20hacer%20un%20pedido%20de%20Supermercado" target="_blank" class="inline-flex items-center justify-center px-5 py-2.5 bg-brand-green text-white text-xs uppercase tracking-wider font-bold rounded-lg hover:bg-brand-green-dark transition-colors">
+                Hacer Pedido por WhatsApp
+              </a>
+            </div>
+          </div>
+          <div class="lg:w-2/3 flex flex-col gap-6 w-full">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-brand-orange/40 transition-colors">
+                <div class="text-brand-orange text-xl mb-1">🍎</div>
+                <h4 class="font-bold text-gray-900 text-sm mb-1">Frutas y Verduras Frescas</h4>
+                <p class="text-xs text-gray-600">Selección diaria de tomates, paltas, cítricos, manzanas y verduras frescas de temporada.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-brand-orange/40 transition-colors">
+                <div class="text-brand-orange text-xl mb-1">🥖</div>
+                <h4 class="font-bold text-gray-900 text-sm mb-1">Panadería del Día</h4>
+                <p class="text-xs text-gray-600">Marraquetas, hallullas y pan amasado crujiente recién horneado mañana y tarde.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-brand-orange/40 transition-colors">
+                <div class="text-brand-orange text-xl mb-1">🧀</div>
+                <h4 class="font-bold text-gray-900 text-sm mb-1">Lácteos & Cecinas del Sur</h4>
+                <p class="text-xs text-gray-600">Quesos mantecosos, leche fresca, jamones, salchichas y yogures de reconocidas marcas.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-brand-orange/40 transition-colors">
+                <div class="text-brand-orange text-xl mb-1">🥫</div>
+                <h4 class="font-bold text-gray-900 text-sm mb-1">Abarrotes & Bebidas</h4>
+                <p class="text-xs text-gray-600">Arroz, fideos, aceites, legumbres, salsas, café, galletas, snacks, bebidas y jugos helados.</p>
+              </div>
+            </div>
+
+            <!-- Fila de Fotos Reales del Supermercado -->
+            <div class="pt-2 border-t border-gray-100 grid grid-cols-3 gap-3">
+              <div class="rounded-xl overflow-hidden group cursor-pointer border border-gray-200" onclick="openLightbox('public/supermercado_abarrotes.jpg', 'Góndolas reales de abarrotes y pastas')">
+                <img src="public/supermercado_abarrotes.jpg" alt="Abarrotes y pastas Carozzi" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                <p class="text-[11px] font-medium text-gray-700 p-1.5 text-center truncate bg-gray-50">Pastas & Harinas</p>
+              </div>
+              <div class="rounded-xl overflow-hidden group cursor-pointer border border-gray-200" onclick="openLightbox('public/supermercado_bebidas.jpg', 'Vitrinas de bebidas y refrigerados')">
+                <img src="public/supermercado_bebidas.jpg" alt="Vitrinas de bebidas frías" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                <p class="text-[11px] font-medium text-gray-700 p-1.5 text-center truncate bg-gray-50">Bebidas & Fríos</p>
+              </div>
+              <div class="rounded-xl overflow-hidden group cursor-pointer border border-gray-200" onclick="openLightbox('public/supermercado_conservas.jpg', 'Conservas Wasil y enlatados')">
+                <img src="public/supermercado_conservas.jpg" alt="Conservas Wasil y salsas" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                <p class="text-[11px] font-medium text-gray-700 p-1.5 text-center truncate bg-gray-50">Conservas Wasil</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETALLE 2: LIBRERÍA & BAZAR -->
+      <div id="detalle-libreria" class="scroll-mt-32 mb-16 bg-white rounded-2xl p-6 sm:p-10 border border-gray-200 shadow-sm">
+        <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+          <div class="lg:w-1/3 space-y-4">
+            <span class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+              📚 LIBRERÍA & IMPRESIONES
+            </span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-brand-green font-normal">
+              Librería, Papelería & Bazar
+            </h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              El centro de apoyo escolar, universitario y de oficina en Parque Residencial Fundadores. Centro de impresión y copiado rápido.
+            </p>
+            <div class="pt-2">
+              <a href="https://wa.me/56982733225?text=Hola,%20quisiera%20cotizar%20una%20lista%20escolar%20o%20impresi%C3%B3n" target="_blank" class="inline-flex items-center justify-center px-5 py-2.5 bg-brand-green text-white text-xs uppercase tracking-wider font-bold rounded-lg hover:bg-brand-green-dark transition-colors">
+                Cotizar Lista o Impresión
+              </a>
+            </div>
+          </div>
+          <div class="lg:w-2/3 flex flex-col gap-6 w-full">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-brand-orange/40 transition-colors">
+                <div class="text-brand-orange text-xl mb-1">🎒</div>
+                <h4 class="font-bold text-gray-900 text-sm mb-1">Listas Escolares Completas</h4>
+                <p class="text-xs text-gray-600">Cuadernos universitarios, lápices, témperas, cartulinas, blocks y carpetas con precios convenientes.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-brand-orange/40 transition-colors">
+                <div class="text-brand-orange text-xl mb-1">🖨️</div>
+                <h4 class="font-bold text-gray-900 text-sm mb-1">Fotocopias & Impresiones</h4>
+                <p class="text-xs text-gray-600">Envía tus archivos por WhatsApp o correo. Impresiones a color y blanco/negro en alta definición.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-brand-orange/40 transition-colors">
+                <div class="text-brand-orange text-xl mb-1">📎</div>
+                <h4 class="font-bold text-gray-900 text-sm mb-1">Plastificados & Artículos de Oficina</h4>
+                <p class="text-xs text-gray-600">Termolaminados, corchetes, archivadores, post-it, tijeras, cintas adhesivas y pegamentos.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-brand-orange/40 transition-colors">
+                <div class="text-brand-orange text-xl mb-1">🧸</div>
+                <h4 class="font-bold text-gray-900 text-sm mb-1">Juguetería & Regalos</h4>
+                <p class="text-xs text-gray-600">Juegos didácticos, peluches, bolsas de regalo, papeles de envolver y detalles de cumpleaños.</p>
+              </div>
+            </div>
+
+            <!-- Fila de Fotos Reales de Librería -->
+            <div class="pt-2 border-t border-gray-100 grid grid-cols-3 gap-3">
+              <div class="rounded-xl overflow-hidden group cursor-pointer border border-gray-200" onclick="openLightbox('public/libreria_utiles.jpg', 'Lápices, gomas y útiles de escritorio')">
+                <img src="public/libreria_utiles.jpg" alt="Lápices y útiles de librería" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                <p class="text-[11px] font-medium text-gray-700 p-1.5 text-center truncate bg-gray-50">Útiles & Lápices</p>
+              </div>
+              <div class="rounded-xl overflow-hidden group cursor-pointer border border-gray-200" onclick="openLightbox('public/libreria_mostrador.jpg', 'Plumones Fultons y papelería')">
+                <img src="public/libreria_mostrador.jpg" alt="Plumones y destacadores" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                <p class="text-[11px] font-medium text-gray-700 p-1.5 text-center truncate bg-gray-50">Plumones & Tinta</p>
+              </div>
+              <div class="rounded-xl overflow-hidden group cursor-pointer border border-gray-200" onclick="openLightbox('public/cuadernos_dragonball.jpg', 'Cuadernos de colección Colón Dragon Ball')">
+                <img src="public/cuadernos_dragonball.jpg" alt="Cuadernos escolares de colección" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                <p class="text-[11px] font-medium text-gray-700 p-1.5 text-center truncate bg-gray-50">Cuadernos Colón</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETALLE 3: PERSONALIZACIÓN & SUBLIMACIÓN B2B -->
+      <div id="detalle-personalizacion" class="scroll-mt-32 bg-white rounded-2xl p-6 sm:p-10 border border-gray-200 shadow-sm">
+        <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+          <div class="lg:w-1/3 space-y-4">
+            <span class="inline-flex items-center gap-1.5 bg-orange-50 text-brand-orange text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+              🎨 PERSONALIZACIÓN B2B
+            </span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-brand-green font-normal">
+              Sublimación & Merchandising Corporativo
+            </h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Diseño, estampado y personalización de artículos publicitarios para empresas, pymes, colegios, eventos y fechas especiales.
+            </p>
+            <div class="pt-2">
+              <a href="#cotizador" class="inline-flex items-center justify-center px-5 py-2.5 bg-brand-green text-white text-xs uppercase tracking-wider font-bold rounded-lg hover:bg-brand-green-dark transition-colors">
+                Cotizar Proyecto B2B
+              </a>
+            </div>
+          </div>
+          <div class="lg:w-2/3 flex flex-col gap-6 w-full">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-brand-orange/40 transition-colors">
+                <div class="text-brand-orange text-xl mb-1">☕</div>
+                <h4 class="font-bold text-gray-900 text-sm mb-1">Tazones, Mugs & Botellas</h4>
+                <p class="text-xs text-gray-600">Tazones de cerámica de 11oz, botellas térmicas de acero inoxidable y vasos personalizados con tu logo.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-brand-orange/40 transition-colors">
+                <div class="text-brand-orange text-xl mb-1">👕</div>
+                <h4 class="font-bold text-gray-900 text-sm mb-1">Poleras & Ropa Corporativa</h4>
+                <p class="text-xs text-gray-600">Estampado de poleras, delantales de cocina, pecheras y uniformes para personal con alta durabilidad.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-brand-orange/40 transition-colors">
+                <div class="text-brand-orange text-xl mb-1">🛍️</div>
+                <h4 class="font-bold text-gray-900 text-sm mb-1">Tote Bags & Bolsas Ecológicas</h4>
+                <p class="text-xs text-gray-600">Bolsas de algodón y tela crea personalizadas con la marca de tu tienda o para eventos corporativos.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-brand-orange/40 transition-colors">
+                <div class="text-brand-orange text-xl mb-1">🏷️</div>
+                <h4 class="font-bold text-gray-900 text-sm mb-1">Stickers, Chapitas & Regalos</h4>
+                <p class="text-xs text-gray-600">Adhesivos troquelados, llaveros, chapitas y regalos conmemorativos con descuentos por volumen.</p>
+              </div>
+            </div>
+
+            <!-- Fila de Fotos Reales de Sublimación y Bazar -->
+            <div class="pt-2 border-t border-gray-100 grid grid-cols-3 gap-3">
+              <div class="rounded-xl overflow-hidden group cursor-pointer border border-gray-200" onclick="openLightbox('public/sublimacion_regalos.jpg', 'Tazones sublimados, agendas y detalles')">
+                <img src="public/sublimacion_tazones_card.jpg" alt="Tazones personalizados y agendas" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                <p class="text-[11px] font-medium text-gray-700 p-1.5 text-center truncate bg-gray-50">Tazones & Mugs</p>
+              </div>
+              <div class="rounded-xl overflow-hidden group cursor-pointer border border-gray-200" onclick="openLightbox('public/bazar_cumpleanos.jpg', 'Artículos para cumpleaños y fiestas')">
+                <img src="public/bazar_cumpleanos.jpg" alt="Bazar y cumpleaños" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                <p class="text-[11px] font-medium text-gray-700 p-1.5 text-center truncate bg-gray-50">Bazar & Fiestas</p>
+              </div>
+              <div class="rounded-xl overflow-hidden group cursor-pointer border border-gray-200" onclick="openLightbox('public/insumos_empaques.jpg', 'Bandejas y envases desechables')">
+                <img src="public/insumos_empaques.jpg" alt="Envases descartables y bandejas" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                <p class="text-[11px] font-medium text-gray-700 p-1.5 text-center truncate bg-gray-50">Envases & Insumos</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- FORMULARIO & COTIZADOR EN LÍNEA INTERACTIVO -->
+  <!-- ======================================================== -->
+  <section id="cotizador" class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="border border-gray-200 rounded-3xl p-6 sm:p-10 md:p-12 bg-brand-sand/30 shadow-lg relative overflow-hidden">
+        <!-- Ambient decorative shapes -->
+        <div class="absolute -right-20 -top-20 w-60 h-60 bg-emerald-100/50 rounded-full filter blur-3xl -z-10"></div>
+        <div class="absolute -left-20 -bottom-20 w-60 h-60 bg-amber-100/40 rounded-full filter blur-3xl -z-10"></div>
+
+        <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+          <span class="text-xs uppercase tracking-[0.25em] font-bold text-brand-orange">
+            COTIZA TU PROYECTO O PEDIDO
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-brand-green font-normal">
+            ¿En qué podemos ayudarte hoy?
+          </h2>
+          <p class="text-gray-600 text-sm">
+            Completa el formulario y te responderemos en minutos con la mejor cotización y disponibilidad.
+          </p>
+        </div>
+
+        <form id="quote-form" onsubmit="handleQuoteSubmit(event)" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="form-name" class="block text-xs uppercase tracking-wider font-bold text-gray-700 mb-2">
+                Nombre Completo *
+              </label>
+              <input 
+                type="text" 
+                id="form-name" 
+                required 
+                placeholder="Ej. Juan Pérez" 
+                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none text-sm transition-all"
+              >
+            </div>
+            <div>
+              <label for="form-phone" class="block text-xs uppercase tracking-wider font-bold text-gray-700 mb-2">
+                Teléfono / WhatsApp *
+              </label>
+              <input 
+                type="tel" 
+                id="form-phone" 
+                required 
+                placeholder="+56 9 1234 5678" 
+                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none text-sm transition-all"
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="form-service" class="block text-xs uppercase tracking-wider font-bold text-gray-700 mb-2">
+                Servicio Requerido *
+              </label>
+              <select 
+                id="form-service" 
+                required 
+                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none text-sm bg-white transition-all"
+              >
+                <option value="Supermercado & Frescos">🛒 Supermercado / Pedido de Abarrotes</option>
+                <option value="Librería & Impresiones">📚 Librería / Lista Escolar / Impresiones</option>
+                <option value="Personalización & Sublimación B2B">🎨 Personalización & Sublimación B2B</option>
+                <option value="Otro">💬 Otra consulta general</option>
+              </select>
+            </div>
+            <div>
+              <label for="form-quantity" class="block text-xs uppercase tracking-wider font-bold text-gray-700 mb-2">
+                Cantidad Estimada / Plazo (Opcional)
+              </label>
+              <input 
+                type="text" 
+                id="form-quantity" 
+                placeholder="Ej. 20 tazones / Para esta semana" 
+                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none text-sm transition-all"
+              >
+            </div>
+          </div>
+
+          <div>
+            <label for="form-message" class="block text-xs uppercase tracking-wider font-bold text-gray-700 mb-2">
+              Detalle de lo que necesitas *
+            </label>
+            <textarea 
+              id="form-message" 
+              rows="4" 
+              required 
+              placeholder="Describe los productos, archivos a imprimir, detalles de diseño o cualquier consulta específica..." 
+              class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none text-sm transition-all resize-y"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 items-center justify-between pt-2">
+            <button 
+              type="submit" 
+              class="w-full sm:w-auto px-8 py-3.5 bg-brand-green text-white text-xs uppercase tracking-[0.18em] font-bold rounded-xl hover:bg-brand-green-dark transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+            >
+              <span>Enviar por WhatsApp</span>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.54 1.861.855 2.796.855 3.18 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.767-5.768-5.767zm0-2.172c4.418 0 8 3.582 8 8 0 4.419-3.582 8.001-8 8.001-1.379 0-2.678-.352-3.818-.967l-5.213 1.366 1.39-5.074c-.73-1.222-1.159-2.648-1.159-4.126 0-4.418 3.582-8 8-8z"/>
+              </svg>
+            </button>
+            <p class="text-[11px] text-gray-500 text-center sm:text-right">
+              🔒 Respuesta rápida garantizada de Lunes a Domingo.
+            </p>
+          </div>
+        </form>
+
+        <!-- Instant Success feedback alert (hidden by default) -->
+        <div id="form-success-msg" class="hidden mt-6 p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-sm text-center">
+          ✅ ¡Tu cotización ha sido preparada y abierta en WhatsApp! En breve nos pondremos en contacto contigo.
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- SECCIÓN DE UBICACIÓN & MAPA INTERACTIVO INTEGRADO -->
+  <!-- ======================================================== -->
+  <section id="mapa-ubicacion" class="py-16 md:py-24 bg-brand-sand/40 border-t border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="text-xs uppercase tracking-[0.25em] font-bold text-brand-orange">
+          CÓMO LLEGAR
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-brand-green font-normal">
+          Visítanos en Parque Residencial Fundadores
+        </h2>
+        <p class="text-gray-600 text-sm">
+          Estamos ubicados estratégicamente en Puerto Montt para entregarte la mayor comodidad de tu barrio.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Map Embed -->
+        <div class="lg:col-span-8 rounded-2xl overflow-hidden border border-gray-300 shadow-sm min-h-[380px] bg-gray-100">
+          <iframe 
+            title="Mapa de ubicación Delicias del Parque"
+            width="100%" 
+            height="100%" 
+            frameborder="0" 
+            scrolling="no" 
+            marginheight="0" 
+            marginwidth="0" 
+            src="https://maps.google.com/maps?q=Avenida+Los+Fundadores+1058,+Puerto+Montt,+Los+Lagos,+Chile&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full min-h-[380px] border-0"
+            loading="lazy">
+          </iframe>
+        </div>
+
+        <!-- Location Information Card -->
+        <div class="lg:col-span-4 bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <!-- Foto Real de la Fachada -->
+            <div class="relative rounded-xl overflow-hidden shadow-sm group border border-gray-200">
+              <img 
+                src="public/fachada_tienda.jpg" 
+                alt="Fachada real de Supermercado Delicias del Parque - Avenida Los Fundadores 1058, Puerto Montt" 
+                class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer"
+                onclick="openLightbox('public/fachada_tienda.jpg', 'Fachada Real - Avenida Los Fundadores 1058, Puerto Montt')"
+                loading="lazy"
+              >
+              <span class="absolute bottom-2.5 left-2.5 bg-black/80 backdrop-blur-md text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-md flex items-center gap-1.5 shadow-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span>Foto Real del Local</span>
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3 text-brand-green">
+              <div class="p-2.5 bg-emerald-50 rounded-xl">
+                <svg class="w-6 h-6 fill-current text-brand-green" viewBox="0 0 24 24">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-gray-900">Delicias del Parque</h3>
+                <p class="text-xs text-gray-500">Puerto Montt, Región de Los Lagos</p>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs text-gray-600 border-t border-gray-100 pt-4">
+              <p><strong class="text-gray-900">📍 Dirección:</strong> Avenida Los Fundadores 1058</p>
+              <p><strong class="text-gray-900">🏘️ Sector:</strong> Parque Residencial Fundadores</p>
+              <p><strong class="text-gray-900">🚗 Estacionamiento:</strong> Fácil aparcamiento para clientes</p>
+              <p><strong class="text-gray-900">🚌 Locomoción:</strong> Colectivos y micros línea Fundadores</p>
+            </div>
+
+            <div class="border-t border-gray-100 pt-4 text-xs text-gray-600">
+              <p class="font-bold text-gray-900 mb-1">🕒 Horario continuado:</p>
+              <p>Lunes a Viernes: <strong>9:00 – 22:30</strong></p>
+              <p>Sábados, Dom. y Festivos: <strong>10:00 – 22:30</strong></p>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <a href="https://maps.google.com/?q=Avenida+Los+Fundadores+1058,+Puerto+Montt,+Chile" target="_blank" class="w-full block text-center py-3 bg-brand-green text-white text-xs uppercase tracking-wider font-bold rounded-xl hover:bg-brand-green-dark transition-colors shadow-sm">
+              Abrir en Google Maps
+            </a>
+            <a href="https://waze.com/ul?q=Avenida+Los+Fundadores+1058+Puerto+Montt" target="_blank" class="w-full block text-center py-3 bg-blue-600 text-white text-xs uppercase tracking-wider font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-sm">
+              Abrir en Waze
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INFORMATION GRID BOX (Exact 4 columns card with rounded border) -->
+  <section id="horario" class="py-12 md:py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="border border-gray-300 rounded-2xl p-6 sm:p-8 md:p-10 bg-white shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-gray-200">
+          
+          <!-- Col 1: Horario de Atención -->
+          <div class="flex flex-col items-center text-center space-y-3 pt-6 sm:pt-0 sm:px-4">
+            <div class="text-gray-700">
+              <svg class="w-7 h-7 stroke-current fill-none stroke-[1.75]" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <h4 class="text-xs uppercase tracking-wider font-bold text-gray-800">
+              HORARIO DE ATENCIÓN
+            </h4>
+            <div class="text-xs sm:text-[13px] text-gray-600 leading-relaxed">
+              <p>Lunes a Viernes</p>
+              <p class="font-bold text-gray-900">9:00 – 22:30</p>
+              <p class="mt-2">Sábados, Domingos<br>y Festivos</p>
+              <p class="font-bold text-gray-900">10:00 – 22:30</p>
+            </div>
+          </div>
+
+          <!-- Col 2: Dónde Estamos -->
+          <div class="flex flex-col items-center text-center space-y-3 pt-6 sm:pt-0 sm:px-4">
+            <div class="text-gray-700">
+              <svg class="w-7 h-7 stroke-current fill-none stroke-[1.75]" viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h4 class="text-xs uppercase tracking-wider font-bold text-gray-800">
+              DÓNDE ESTAMOS
+            </h4>
+            <div class="text-xs sm:text-[13px] text-gray-600 leading-relaxed">
+              <p class="font-medium text-gray-800">Avenida Los Fundadores 1058</p>
+              <p>Parque Residencial Fundadores</p>
+              <p>Puerto Montt, Chile</p>
+              <a href="#mapa-ubicacion" class="mt-2 text-brand-orange text-xs font-semibold hover:underline inline-block">
+                Ver en mapa →
+              </a>
+            </div>
+          </div>
+
+          <!-- Col 3: Contáctanos -->
+          <div class="flex flex-col items-center text-center space-y-3 pt-6 sm:pt-0 sm:px-4">
+            <div class="text-gray-700">
+              <svg class="w-7 h-7 stroke-current fill-none stroke-[1.75]" viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <h4 class="text-xs uppercase tracking-wider font-bold text-gray-800">
+              CONTÁCTANOS
+            </h4>
+            <div class="text-xs sm:text-[13px] text-gray-600 leading-relaxed">
+              <p>Fono / WhatsApp</p>
+              <a href="https://wa.me/56982733225" target="_blank" rel="noopener noreferrer" class="font-bold text-gray-900 hover:text-brand-orange transition-colors block text-sm mt-1">
+                +56 9 8273 3225
+              </a>
+              <a href="https://www.instagram.com/delicias_del_parque_puertmontt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-2 text-xs font-semibold text-gray-700 hover:text-brand-orange transition-colors">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <span>@delicias_del_parque_puertmontt</span>
+              </a>
+              <span class="inline-block mt-2 text-[11px] bg-emerald-50 text-emerald-700 font-medium px-2 py-0.5 rounded">
+                Respuesta rápida
+              </span>
+            </div>
+          </div>
+
+          <!-- Col 4: Todo en un solo lugar -->
+          <div class="flex flex-col items-center text-center space-y-3 pt-6 sm:pt-0 sm:px-4">
+            <div class="text-gray-700">
+              <svg class="w-7 h-7 stroke-current fill-none stroke-[1.75]" viewBox="0 0 24 24">
+                <circle cx="9" cy="21" r="1"/>
+                <circle cx="20" cy="21" r="1"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+              </svg>
+            </div>
+            <h4 class="text-xs uppercase tracking-wider font-bold text-gray-800">
+              TODO EN UN SOLO LUGAR
+            </h4>
+            <div class="text-xs sm:text-[13px] text-gray-600 leading-relaxed">
+              <p>Comodidad, variedad</p>
+              <p>y productos de calidad</p>
+              <p>en tu barrio.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST & VALUES SECTION ("Tu tienda de confianza en Puerto Montt") -->
+  <section class="py-12 md:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        
+        <!-- Left Heading & Text -->
+        <div class="lg:col-span-5 space-y-6 text-left">
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight text-brand-green font-normal">
+            Tu tienda<br>
+            de <span class="text-brand-orange">confianza</span><br>
+            en Puerto Montt
+          </h2>
+
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+            En Delicias del Parque nos esforzamos cada día por ofrecerte un servicio cercano, productos de calidad y soluciones prácticas para tu día a día.
+          </p>
+        </div>
+
+        <!-- Right Trust Points (4 items with line icons) -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Item 1: Productos seleccionados -->
+          <div class="flex items-start gap-4">
+            <div class="text-brand-green mt-1 flex-shrink-0">
+              <svg class="w-6 h-6 stroke-current fill-none stroke-[1.75]" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-gray-900">Productos seleccionados</h3>
+              <p class="text-sm text-gray-600">Elegimos lo mejor para ti y tu familia.</p>
+            </div>
+          </div>
+
+          <!-- Item 2: Atención cercana -->
+          <div class="flex items-start gap-4">
+            <div class="text-brand-green mt-1 flex-shrink-0">
+              <svg class="w-6 h-6 stroke-current fill-none stroke-[1.75]" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-gray-900">Atención cercana</h3>
+              <p class="text-sm text-gray-600">Te escuchamos y te ayudamos siempre.</p>
+            </div>
+          </div>
+
+          <!-- Item 3: Calidad garantizada -->
+          <div class="flex items-start gap-4">
+            <div class="text-brand-green mt-1 flex-shrink-0">
+              <svg class="w-6 h-6 stroke-current fill-none stroke-[1.75]" viewBox="0 0 24 24">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-gray-900">Calidad garantizada</h3>
+              <p class="text-sm text-gray-600">Trabajamos con marcas y proveedores de confianza.</p>
+            </div>
+          </div>
+
+          <!-- Item 4: Apoyamos tu comunidad -->
+          <div class="flex items-start gap-4">
+            <div class="text-brand-green mt-1 flex-shrink-0">
+              <svg class="w-6 h-6 stroke-current fill-none stroke-[1.75]" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-gray-900">Apoyamos tu comunidad</h3>
+              <p class="text-sm text-gray-600">Crecemos junto a nuestros vecinos y emprendedores.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER BOX ("Visítanos y descubre") -->
+  <section class="py-8 md:py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="border border-gray-300 rounded-2xl p-6 sm:p-8 md:px-12 md:py-8 bg-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.03)]">
+        
+        <!-- Left Side: Bag Icon + Text -->
+        <div class="flex items-center gap-5 text-left w-full md:w-auto">
+          <div class="text-brand-green flex-shrink-0">
+            <svg class="w-10 h-10 stroke-current fill-none stroke-[1.5]" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 13.5a1.5 1.5 0 0 0-1.5 1.5c0 1.25 1.5 2.5 1.5 2.5s1.5-1.25 1.5-2.5a1.5 1.5 0 0 0-1.5-1.5z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-serif text-lg sm:text-xl text-gray-700 font-normal">
+              Visítanos y descubre
+            </p>
+            <h3 class="font-serif text-xl sm:text-2xl md:text-[26px] text-gray-900 font-normal">
+              Todo lo que necesitas en <span class="text-brand-orange font-normal">un solo lugar</span>
+            </h3>
+          </div>
+        </div>
+
+        <!-- Right Side: Dark Green Pill Button -->
+        <div class="w-full md:w-auto flex-shrink-0 text-center">
+          <a href="#cotizador" 
+             class="inline-block w-full md:w-auto px-8 py-3.5 bg-brand-green text-white text-xs sm:text-sm uppercase tracking-[0.18em] font-bold rounded-lg hover:bg-brand-green-dark transition-colors duration-200 text-center shadow-sm hover:shadow">
+            TE ESPERAMOS
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contacto" class="pt-16 pb-12 border-t border-gray-200 mt-12 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center text-center md:text-left">
+        
+        <!-- Left: Logo -->
+        <div class="md:col-span-4 flex justify-center md:justify-start">
+          <a href="#" class="inline-block transform hover:scale-105 transition-transform">
+            <img 
+              src="public/logo-delicias-sticker.png" 
+              alt="Delicias del Parque" 
+              class="h-24 sm:h-28 w-auto object-contain"
+              loading="lazy"
+            >
+          </a>
+        </div>
+
+        <!-- Center: Social Networks -->
+        <div class="md:col-span-4 flex flex-col items-center justify-center space-y-4">
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold text-gray-800">
+            SÍGUENOS EN
+          </h4>
+          <div class="flex items-center justify-center space-x-4 sm:space-x-5 text-gray-700">
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/delicias_del_parque_puertmontt/" target="_blank" rel="noopener noreferrer" class="p-2 hover:text-brand-orange transition-colors" aria-label="Instagram @delicias_del_parque_puertmontt" title="Instagram @delicias_del_parque_puertmontt">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <!-- TikTok -->
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="p-2 hover:text-brand-orange transition-colors" aria-label="TikTok">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="p-2 hover:text-brand-orange transition-colors" aria-label="Facebook">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.667 5H18V0h-3.808C10.595 0 9 1.583 9 4.615V8z"/>
+              </svg>
+            </a>
+            <!-- WhatsApp -->
+            <a href="https://wa.me/56982733225" target="_blank" rel="noopener noreferrer" class="p-2 hover:text-brand-orange transition-colors" aria-label="WhatsApp">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+              </svg>
+            </a>
+            <!-- Google Maps Pin -->
+            <a href="#mapa-ubicacion" class="p-2 hover:text-brand-orange transition-colors" aria-label="Ubicación en Google Maps">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12 0c-4.198 0-8 3.403-8 7.602 0 6.243 6.377 11.475 7.426 12.316.177.142.397.218.624.218s.447-.076.624-.218c1.049-.841 7.426-6.073 7.426-12.316 0-4.199-3.802-7.602-8-7.602zm0 11c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Address & Contact Details -->
+        <div class="md:col-span-4 text-center md:text-right space-y-1 text-xs text-gray-600">
+          <h4 class="font-bold text-gray-900 tracking-wider uppercase mb-1">
+            DELICIAS DEL PARQUE
+          </h4>
+          <p>Avenida Los Fundadores 1058</p>
+          <p>Parque Residencial Fundadores</p>
+          <p>Puerto Montt, Chile</p>
+          <p class="pt-1">
+            <a href="https://wa.me/56982733225" target="_blank" rel="noopener noreferrer" class="hover:text-brand-orange font-medium text-gray-800 transition-colors">
+              Fono / WhatsApp: +56 9 8273 3225
+            </a>
+          </p>
+          <p>
+            <a href="https://www.instagram.com/delicias_del_parque_puertmontt/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-orange font-medium text-gray-800 transition-colors">
+              Instagram: @delicias_del_parque_puertmontt
+            </a>
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bottom Bar -->
+      <div class="mt-12 pt-6 border-t border-gray-100 text-center">
+        <p class="text-[12px] text-gray-500">
+          © 2024 Delicias del Parque. Todos los derechos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING QUICK WHATSAPP ACTION BUTTON -->
+  <a href="https://wa.me/56982733225?text=Hola%20Delicias%20del%20Parque,%20quiero%20hacer%20un%20pedido%20o%20consulta" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-3.5 rounded-full shadow-xl hover:scale-110 hover:shadow-2xl transition-all duration-300 flex items-center justify-center group"
+     aria-label="Chatear por WhatsApp">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+    </svg>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out font-bold text-sm text-white px-0 group-hover:pl-2">
+      WhatsApp
+    </span>
+  </a>
+
+  <!-- JAVASCRIPT (Interactive Drawer Menu, Minimalist Top Slider, Chile Store Hours Live Detection, Quote Handler) -->
+  <script>
+    // Slide-over Drawer Navigation
+    const menuBtn = document.getElementById('menu-toggle-btn');
+    const drawer = document.getElementById('nav-drawer');
+    const drawerPanel = document.getElementById('drawer-panel');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+    const drawerCloseBtn = document.getElementById('drawer-close-btn');
+    const drawerLinks = document.querySelectorAll('.drawer-link');
+
+    function openDrawer() {
+      if (!drawer || !drawerPanel) return;
+      drawer.classList.remove('pointer-events-none', 'invisible');
+      drawer.classList.add('pointer-events-auto', 'opacity-100');
+      drawerPanel.classList.remove('translate-x-full');
+      drawerPanel.classList.add('translate-x-0');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeDrawer() {
+      if (!drawer || !drawerPanel) return;
+      drawer.classList.add('pointer-events-none');
+      drawer.classList.remove('pointer-events-auto', 'opacity-100');
+      drawerPanel.classList.add('translate-x-full');
+      drawerPanel.classList.remove('translate-x-0');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('overflow-hidden');
+      setTimeout(() => {
+        if (drawer.getAttribute('aria-hidden') === 'true') {
+          drawer.classList.add('invisible');
+        }
+      }, 300);
+    }
+
+    if (menuBtn) menuBtn.addEventListener('click', openDrawer);
+    if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
+    if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+    drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    // Minimalist Top Announcement Slider
+    let currentTopSlide = 0;
+    const topSlides = document.querySelectorAll('.top-slide');
+    const totalTopSlides = topSlides.length;
+    let topSliderTimer = null;
+
+    function goToTopSlide(index, direction = 'next') {
+      if (!topSlides.length) return;
+      topSlides.forEach((slide, i) => {
+        slide.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        if (i === index) {
+          slide.classList.remove('opacity-0', 'translate-y-3', '-translate-y-3', 'pointer-events-none');
+          slide.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        } else {
+          slide.classList.add('opacity-0', 'pointer-events-none');
+          slide.classList.remove('translate-y-0');
+          if (direction === 'next') {
+            slide.classList.add(i < index ? '-translate-y-3' : 'translate-y-3');
+          } else {
+            slide.classList.add(i > index ? 'translate-y-3' : '-translate-y-3');
+          }
+        }
+      });
+      currentTopSlide = index;
+    }
+
+    function nextTopSlide() {
+      const next = (currentTopSlide + 1) % totalTopSlides;
+      goToTopSlide(next, 'next');
+    }
+
+    function prevTopSlide() {
+      const prev = (currentTopSlide - 1 + totalTopSlides) % totalTopSlides;
+      goToTopSlide(prev, 'prev');
+    }
+
+    function startTopSlider() {
+      if (topSliderTimer) clearInterval(topSliderTimer);
+      topSliderTimer = setInterval(nextTopSlide, 3500);
+    }
+
+    function pauseTopSlider() {
+      if (topSliderTimer) clearInterval(topSliderTimer);
+    }
+
+    const prevBtn = document.getElementById('slider-prev-btn');
+    const nextBtn = document.getElementById('slider-next-btn');
+    const sliderContainer = document.getElementById('top-announcement-slider');
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { prevTopSlide(); startTopSlider(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { nextTopSlide(); startTopSlider(); });
+    if (sliderContainer) {
+      sliderContainer.addEventListener('mouseenter', pauseTopSlider);
+      sliderContainer.addEventListener('mouseleave', startTopSlider);
+    }
+    startTopSlider();
+
+    // Dynamic Live Store Schedule according to Chile Time (UTC-3 / UTC-4)
+    function updateStoreStatus() {
+      const sliderStatusText = document.getElementById('slider-status-text');
+      const sliderStatusDot = document.getElementById('slider-status-dot');
+      const drawerStatusText = document.getElementById('drawer-status-text');
+
+      try {
+        const nowInChile = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Santiago" }));
+        const day = nowInChile.getDay(); // 0 is Sunday, 6 is Saturday
+        const hours = nowInChile.getHours();
+        const minutes = nowInChile.getMinutes();
+        const currentTime = hours + (minutes / 60);
+
+        let isOpen = false;
+        const closingTime = "22:30";
+
+        if (day >= 1 && day <= 5) {
+          // Lunes a Viernes: 9:00 - 22:30
+          if (currentTime >= 9.0 && currentTime < 22.5) {
+            isOpen = true;
+          }
+        } else {
+          // Sábados y Domingos: 10:00 - 22:30
+          if (currentTime >= 10.0 && currentTime < 22.5) {
+            isOpen = true;
+          }
+        }
+
+        if (isOpen) {
+          if (sliderStatusText) {
+            sliderStatusText.textContent = `Abierto Ahora • Cierra a las ${closingTime}`;
+            sliderStatusText.className = "font-semibold text-emerald-300";
+          }
+          if (sliderStatusDot) sliderStatusDot.className = "w-2 h-2 rounded-full bg-emerald-400 status-pulse";
+          if (drawerStatusText) drawerStatusText.textContent = `Abierto Ahora • Cierra a las ${closingTime}`;
+        } else {
+          const openingNext = (day >= 1 && day <= 5) ? "Abre mañana a las 9:00" : "Abre a las 10:00";
+          if (sliderStatusText) {
+            sliderStatusText.textContent = `Cerrado • ${openingNext}`;
+            sliderStatusText.className = "font-semibold text-amber-300";
+          }
+          if (sliderStatusDot) sliderStatusDot.className = "w-2 h-2 rounded-full bg-amber-400 status-pulse";
+          if (drawerStatusText) drawerStatusText.textContent = `Cerrado • ${openingNext}`;
+        }
+      } catch (err) {
+        console.error("Status error:", err);
+      }
+    }
+    updateStoreStatus();
+
+    // Dynamic Main Rotating Text
+    const rotatingPhrases = [
+      "un solo lugar",
+      "Supermercado & Frescos",
+      "Librería & Bazar",
+      "Personalización B2B",
+      "tu barrio en Puerto Montt"
+    ];
+    let phraseIndex = 0;
+    const rotatingTextEl = document.getElementById('rotating-text');
+
+    function cycleRotatingText() {
+      if (!rotatingTextEl) return;
+      
+      // Step 1: Slide & fade out
+      rotatingTextEl.className = 'inline-block text-slide-out';
+      
+      setTimeout(() => {
+        // Step 2: Next phrase
+        phraseIndex = (phraseIndex + 1) % rotatingPhrases.length;
+        rotatingTextEl.textContent = rotatingPhrases[phraseIndex];
+        
+        // Step 3: Position below without transition
+        rotatingTextEl.className = 'inline-block text-slide-in-prep';
+        
+        // Step 4: Force reflow & animate in
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            rotatingTextEl.className = 'inline-block text-slide-in';
+          });
+        });
+      }, 350);
+    }
+
+    // Rotate every 3 seconds
+    setInterval(cycleRotatingText, 3000);
+
+    // Interactive Quotation Form Submission Handler
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('form-name').value.trim();
+      const phone = document.getElementById('form-phone').value.trim();
+      const service = document.getElementById('form-service').value;
+      const quantity = document.getElementById('form-quantity').value.trim();
+      const message = document.getElementById('form-message').value.trim();
+
+      // Format WhatsApp Message
+      let text = `*NUEVA SOLICITUD DE COTIZACIÓN - DELICIAS DEL PARQUE*\n\n`;
+      text += `👤 *Nombre:* ${name}\n`;
+      text += `📞 *Teléfono:* ${phone}\n`;
+      text += `📌 *Servicio:* ${service}\n`;
+      if (quantity) text += `🔢 *Cantidad / Plazo:* ${quantity}\n`;
+      text += `📝 *Detalle del requerimiento:*\n${message}\n\n`;
+      text += `_Enviado desde el sitio web oficial deliciasdelparque.cl_`;
+
+      const encodedText = encodeURIComponent(text);
+      const whatsappUrl = `https://wa.me/56982733225?text=${encodedText}`;
+
+      // Show success message
+      const successMsg = document.getElementById('form-success-msg');
+      if (successMsg) {
+        successMsg.classList.remove('hidden');
+      }
+
+      // Open WhatsApp in new tab
+      window.open(whatsappUrl, '_blank');
+    }
+
+    // Lightbox Modal Functions
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(src, caption) {
+      if (!lightbox || !lightboxImg || !lightboxCaption) return;
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption || '';
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeLightbox(e) {
+      if (!lightbox) return;
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Gallery Category Filtering Logic
+    const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+    const galleryCards = document.querySelectorAll('.gallery-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        // Update button styles
+        filterBtns.forEach(b => {
+          b.className = 'gallery-filter-btn px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-white text-gray-700 hover:bg-gray-100 border border-gray-200';
+        });
+        btn.className = 'gallery-filter-btn px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-brand-green text-white shadow-sm';
+
+        // Filter cards with smooth display
+        galleryCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Close lightbox on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox && !lightbox.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
